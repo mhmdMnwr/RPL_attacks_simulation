@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RPL Security Presentation — Rank, Sinkhole &amp; Blackhole Attacks</title>
+  <meta name="description" content="Interactive 2.5D presentation of RPL Decreased & Increased Rank Attacks, Sinkhole & Blackhole Attacks, and their security mitigations." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1520'/%3E%3Ccircle cx='16' cy='8' r='4' fill='%2338BDF8'/%3E%3Ccircle cx='16' cy='18' r='3.8' fill='%23F43F5E'/%3E%3Ccircle cx='8' cy='25' r='3' fill='%2334D399'/%3E%3Ccircle cx='24' cy='25' r='3' fill='%2334D399'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="presentation-root" class="deck-root">
+    <!-- Full-Viewport 2.5D Attack & Defense Stage -->
+    <canvas id="stage-25d" aria-label="2.5D RPL Rank, Sinkhole, and Blackhole Attacks Visualization"></canvas>
+
+    <!-- Floating Signal Key -->
+    <div id="signal-key" class="signal-key" aria-hidden="true">
+      <span><i class="key-dot kd-attack"></i>Attack / Drop</span>
+      <span><i class="key-dot kd-dio"></i>Honest DIO</span>
+      <span><i class="key-dot kd-dao"></i>Defense Check</span>
+      <span class="key-sep"></span>
+      <span><i class="key-line kl-hijack"></i>Hijacked / Loop</span>
+      <span><i class="key-line kl-pref"></i>Trusted Route</span>
+    </div>
+
+    <!-- Top-Right Attack Scenario Switcher -->
+    <nav class="deck-page-nav" aria-label="Attack scenarios">
+      <a href="index.html" class="page-switch-link">&larr; Protocol</a>
+      <button type="button" class="scenario-jump-btn active" data-jump-step="0">
+        1. Rank Attacks
+      </button>
+      <button type="button" class="scenario-jump-btn" data-jump-step="8">
+        2. Sinkhole &amp; Blackhole
+      </button>
+      <a href="version-attack.html" class="page-switch-link">3–4. Version/DIS</a>
+      <a href="wormhole-sybil.html" class="page-switch-link">5–6. Wormhole/Sybil</a>
+      <a href="dao-attack.html" class="page-switch-link">7. DAO Flood &rarr;</a>
+    </nav>
+
+    <!-- Stage Callout Banner (Pure 2.5D Consequence / Solution Highlight) -->
+    <div id="stage-banner" class="stage-banner hidden" role="status" aria-live="polite">
+      <span id="stage-banner-tag" class="stage-banner-tag"></span>
+      <strong id="stage-banner-title"></strong>
+      <p id="stage-banner-text"></p>
+    </div>
+
+    <!-- Act II Presentation Slide Stage -->
+    <section id="slide-stage" class="slide-stage" aria-live="polite" aria-hidden="true">
+      <div id="slide-card" class="slide-card"></div>
+    </section>
+
+    <!-- Minimal Bottom Presenter Dock -->
+    <footer class="presenter-dock" aria-label="Presentation controls">
+      <div class="dock-main">
+        <div class="dock-left">
+          <button type="button" id="btn-prev" class="icon-btn" title="Previous step (Left Arrow)" aria-label="Previous step">
+            &#8592;
+          </button>
+          <span id="step-badge" class="step-badge">01 / 14</span>
+          <button type="button" id="btn-replay" class="icon-btn" title="Replay animation (R)" aria-label="Replay current step">
+            &#8635;
+          </button>
+          <button type="button" id="btn-toggle-slide" class="dock-pill-btn hidden" title="Hide or show right slide text (H)">
+            <span id="toggle-slide-label">Hide Text</span>
+            <kbd>H</kbd>
+          </button>
+        </div>
+
+        <p id="dock-caption" class="dock-caption">
+          Attack 1: <strong>Malicious Node (M)</strong> infiltrates the vineyard DODAG.
+        </p>
+
+        <div class="dock-right">
+          <button type="button" id="btn-next" class="enter-trigger-btn">
+            <span id="next-action-label">Decreased Rank DIO</span>
+            <kbd id="next-kbd">Enter &#8629;</kbd>
+          </button>
+          <a id="btn-go-attacks" href="version-attack.html" class="go-attacks-btn hidden">
+            <span class="atk-beacon" aria-hidden="true"></span>
+            <span>Next: Version &amp; DIS</span>
+            <kbd>Enter &#8629;</kbd>
+          </a>
+        </div>
+      </div>
+
+      <div id="timeline-dots" class="timeline-strip" role="tablist" aria-label="Attack presentation steps"></div>
+    </footer>
+  </div>
+
+  <!-- Core 2.5D Engine -->
+  <script defer src="js/core/engine25d.js"></script>
+
+  <!-- Modular Attack Scenario Animations (Attacks 1 & 2) -->
+  <script defer src="attacks/01-rank-attacks.js"></script>
+  <script defer src="attacks/02-sinkhole-blackhole.js"></script>
+  <script defer src="attacks/02-summary.js"></script>
+
+  <!-- Deck Keyboard & Slide Controller -->
+  <script defer src="js/core/deck-controller.js"></script>
+</body>
+</html>
