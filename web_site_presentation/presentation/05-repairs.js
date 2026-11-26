@@ -1,6 +1,6 @@
 /* ==========================================================================
-   presentation/05-repairs-and-summary.js
-   Section 5 (Steps 16–18): Local Repair, Global Repair & Final Summary Board
+   presentation/05-repairs.js
+   Section 5 (Steps 16–17): Local Repair & Global Repair
    ========================================================================== */
 window.RPLRegistry.register({
   steps: [
@@ -36,7 +36,7 @@ window.RPLRegistry.register({
       action: 'slide17_globalRepair',
       showKey: true,
       caption: 'Global Repair: <strong>Border Router</strong> increments <code>DODAG Version 1 &rarr; 2</code> to rebuild optimal paths everywhere.',
-      nextLabel: 'Final Summary',
+      nextLabel: 'Restart',
       slide: {
         pillClass: 'pill-purple',
         pillText: 'DODAGVersionNumber++ · Full Optimization',
@@ -54,57 +54,6 @@ window.RPLRegistry.register({
           {
             title: 'Local vs. Global Trade-off',
             body: '<strong>Local Repair</strong> is fast and energy-cheap for single link drops; <strong>Global Repair</strong> costs more radio energy so it runs sparingly to restore optimal routes.'
-          }
-        ]
-      }
-    },
-    {
-      act: 2,
-      action: 'slide18_summary',
-      showKey: true,
-      caption: 'Presentation complete — click any tile to replay live, or click <strong>Go to Attacks</strong>!',
-      nextLabel: 'Restart',
-      slide: {
-        pillClass: 'pill-info',
-        pillText: 'Interactive Q&A Board',
-        title: 'Complete RPL Summary',
-        lead: 'Click any mechanism below to trigger its live demonstration on the 2.5D vineyard (press H anytime to view full-screen):',
-        summaryTiles: [
-          {
-            code: 'DIS · 0x00',
-            color: '#F59E0B',
-            demo: 'slide11_dis',
-            desc: 'Multicast probe sent by a newcomer to wake nearby routers.'
-          },
-          {
-            code: 'DIO · 0x01',
-            color: '#38BDF8',
-            demo: 'slide12_dio',
-            desc: 'Advertises Rank, Version & OF downward to build upward routes.'
-          },
-          {
-            code: 'DAO & DAO-ACK',
-            color: '#34D399',
-            demo: 'slide13_dao',
-            desc: 'Unicast upward registration & ack building downward routes.'
-          },
-          {
-            code: 'Trickle Timer',
-            color: '#6EE7B7',
-            demo: 'slide15_trickle',
-            desc: 'Doubles sleep interval when consistent; resets to Imin on change.'
-          },
-          {
-            code: 'Local Repair',
-            color: '#FBBF24',
-            demo: 'slide16_localRepair',
-            desc: 'Instant local failover to Backup Parent without flooding the mesh.'
-          },
-          {
-            code: 'Global Repair',
-            color: '#C4B5FD',
-            demo: 'slide17_globalRepair',
-            desc: 'Root increments Version++ to rebuild optimal shortest paths.'
           }
         ]
       }
@@ -197,12 +146,6 @@ window.RPLRegistry.register({
           });
         });
       }, 280);
-    },
-
-    slide18_summary(sim) {
-      sim.setBaseFieldInstant(true, true, 'joined');
-      sim.waterActive = true;
-      sim.setCameraTargets({ centerRatio: 0.295, zoom: 0.74, panX: 26, panY: 4, yaw: 0.6, rank: 0 });
     }
   }
 });

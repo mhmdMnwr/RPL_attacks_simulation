@@ -328,20 +328,6 @@
 
       slide08_veraFixSlide(sim) {
         runVeRAVerificationDemo(sim, 0.285, 0.74, 22, 4);
-      },
-
-      slide09_versionSummary(sim) {
-        sim.initTopology('attacks');
-        for (const n of sim.nodes) {
-          if (n.id === 'M') {
-            n.quarantined = true;
-            n.prefParent = null;
-            n.customBadge = 'Forgery Blocked ✗';
-          } else {
-            n.customBadge = 'v2 · VeRA ✓';
-          }
-        }
-        sim.setCameraTargets({ centerRatio: 0.285, zoom: 0.74, panX: 22, panY: 4, yaw: 0.6, rank: 0 });
       }
     }
   });

@@ -1,0 +1,1054 @@
+/* ==========================================================================
+   RPL 2.5D Presentation — Precision Instrument Chrome & Editorial Slide System
+   Tokens:
+     --stage-bg:      #0A0F14   Deep architectural slate canvas
+     --rail-bg:       #0D131A   Flush top/bottom hardware rails
+     --sheet-bg:      #101720   Docked matte reading sheet
+     --rule-subtle:   #1D2733   Structural 1px hairlines
+     --rule-strong:   #2D3B4B   Interactive control edges
+     --ink-primary:   #EDF2F7   High-contrast primary copy
+     --ink-secondary: #A7B5C4   Calm reading prose
+     --ink-muted:     #6B7C8F   Quiet metadata & step counters
+   ========================================================================== */
+
+:root {
+  --stage-bg: #0A0F14;
+  --stage-center: #111A24;
+  --rail-bg: #0D131A;
+  --sheet-bg: #101720;
+  --surface-hover: #17212D;
+  --surface-active: #1C2836;
+
+  --rule-subtle: #1D2733;
+  --rule-strong: #2D3B4B;
+
+  --ink-primary: #EDF2F7;
+  --ink-secondary: #A7B5C4;
+  --ink-muted: #6B7C8F;
+
+  --c-dio: #38BDF8;
+  --c-dis: #F59E0B;
+  --c-dao: #34D399;
+  --c-ack: #2DD4BF;
+  --c-data: #A78BFA;
+  --c-attack: #E5485D;
+  --c-tunnel: #C084FC;
+
+  --top-bar-h: 52px;
+  --bottom-bar-h: 58px;
+
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 46%, var(--stage-center) 0%, var(--stage-bg) 74%);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.go-attacks-btn.hidden,
+.dock-pill-btn.hidden,
+kbd.hidden {
+  display: none !important;
+}
+
+.deck-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Full-Viewport 2.5D Canvas */
+#stage-25d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+#stage-25d:active {
+  cursor: grabbing;
+}
+
+/* ==========================================================================
+   Top App Bar (Clean, Spacious, Non-Collapsing Presentation Header)
+   ========================================================================== */
+.top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--top-bar-h);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0 1.5rem;
+  background: var(--rail-bg);
+  border-bottom: 1px solid var(--rule-subtle);
+  overflow: hidden;
+}
+
+.top-bar-left {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  gap: 0.9rem;
+  flex-shrink: 0;
+}
+
+.top-bar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.top-bar-brand:hover {
+  color: #FFFFFF;
+}
+
+.top-bar-brand .brand-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+/* In-Deck Local Scenario Tabs (Left Side Beside Brand) */
+.scenario-tabs {
+  display: inline-flex;
+  align-items: stretch;
+  height: 100%;
+  gap: 0.15rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--rule-subtle);
+}
+
+.scenario-jump-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 0.68rem;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.scenario-jump-btn:hover {
+  color: var(--ink-primary);
+}
+
+.scenario-jump-btn.active {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.scenario-jump-btn.active::after {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0;
+  height: 2px;
+  background: var(--c-attack);
+}
+
+body.protocol-deck .scenario-jump-btn.active::after {
+  background: var(--c-dio);
+}
+
+body.wide-slide-mode .scenario-jump-btn.active::after {
+  background: var(--c-dao);
+}
+
+body.wide-slide-mode [data-replay-action] {
+  display: none;
+}
+
+/* Right Cross-Deck Chapter Navigation (Scroll-Safe on Narrow Screens) */
+.deck-page-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.deck-page-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.page-switch-link {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 0.62rem;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.page-switch-link:hover {
+  color: var(--ink-primary);
+  background: var(--surface-hover);
+}
+
+.page-switch-link.is-current {
+  color: var(--ink-primary);
+  background: var(--surface-active);
+  border-color: var(--rule-strong);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Canvas Map Legend (Anchored Quietly at Bottom-Left of 2.5D Stage)
+   ========================================================================== */
+.signal-key {
+  position: absolute;
+  left: 1.5rem;
+  bottom: calc(var(--bottom-bar-h) + 0.9rem);
+  z-index: 18;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.signal-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+}
+
+.key-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.kd-dio    { background: var(--c-dio); }
+.kd-dis    { background: var(--c-dis); }
+.kd-dao    { background: var(--c-dao); }
+.kd-ack    { background: var(--c-ack); }
+.kd-attack { background: var(--c-attack); }
+.kd-tunnel { background: var(--c-tunnel); }
+
+.key-sep {
+  width: 1px;
+  height: 10px;
+  background: var(--rule-strong);
+}
+
+.key-line {
+  width: 14px;
+  height: 0;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.kl-pref   { border-top: 2px solid var(--c-dio); }
+.kl-bkp    { border-top: 2px dashed var(--ink-muted); }
+.kl-hijack { border-top: 2px solid var(--c-attack); }
+.kl-tunnel { border-top: 2px dashed var(--c-tunnel); }
+
+/* ==========================================================================
+   Stage Callout Strip (Pure 2.5D Consequence / Solution Note — Left Accent Bar)
+   ========================================================================== */
+.stage-banner {
+  position: absolute;
+  top: calc(var(--top-bar-h) + 1.25rem);
+  left: 1.5rem;
+  width: min(370px, calc(100vw - 3rem));
+  z-index: 24;
+  padding: 0.85rem 1.05rem 0.9rem 1.15rem;
+  background: rgba(13, 19, 26, 0.94);
+  border: 1px solid var(--rule-subtle);
+  border-left: 3px solid var(--c-attack);
+  border-radius: 2px;
+  text-align: left;
+  transition: opacity 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
+}
+
+.stage-banner.banner-defense {
+  border-left-color: var(--c-dao);
+}
+
+.stage-banner.hidden {
+  transform: translateY(-8px);
+}
+
+.stage-banner-tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 500;
+  color: #F48A97;
+  margin-bottom: 0.3rem;
+}
+
+.stage-banner.banner-defense .stage-banner-tag {
+  color: #5EEAD4;
+}
+
+.stage-banner strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  margin-bottom: 0.3rem;
+}
+
+.stage-banner p {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.52;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Act II Docked Editorial Slide Sheet (Flush Right Column — Zero Card Slop)
+   ========================================================================== */
+.slide-stage {
+  position: absolute;
+  top: var(--top-bar-h);
+  right: 0;
+  bottom: var(--bottom-bar-h);
+  width: min(520px, 42vw);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  background: var(--sheet-bg);
+  border-left: 1px solid var(--rule-subtle);
+  opacity: 0;
+  transform: translateX(100%);
+  pointer-events: none;
+  transition: transform 0.48s var(--ease-out-expo), opacity 0.35s ease;
+}
+
+body.split-mode .slide-stage {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+body.split-mode.slide-hidden .slide-stage {
+  opacity: 0;
+  transform: translateX(100%);
+  pointer-events: none;
+}
+
+/* Full-Stage Editorial Resources Sheet (Last Slide of Final Deck) */
+body.split-mode.wide-slide-mode .slide-stage {
+  left: 0;
+  right: 0;
+  width: 100%;
+  border-left: none;
+  background: rgba(12, 18, 25, 0.96);
+  transform: translateY(0);
+}
+
+body.split-mode.wide-slide-mode.slide-hidden .slide-stage {
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+}
+
+.slide-card {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+  padding: 2.1rem 2.35rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+body.split-mode.wide-slide-mode .slide-card {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.75rem 2.5rem;
+}
+
+/* Single Restrained Content Entrance */
+.slide-enter {
+  animation: slideTextFade 0.28s ease-out both;
+}
+
+@keyframes slideTextFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Editorial Chapter Marker (No Pill Borders or Colored Boxes) */
+.slide-kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.slide-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink-muted);
+}
+
+.slide-pill::before {
+  content: '';
+  width: 14px;
+  height: 2px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.pill-info   { color: #67C5F5; }
+.pill-dis    { color: #F2B544; }
+.pill-dio    { color: #67C5F5; }
+.pill-dao    { color: #4FD1A5; }
+.pill-purple { color: #BBA2FA; }
+.pill-attack { color: #F06A7B; }
+
+.slide-kicker-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.replay-chip {
+  background: transparent;
+  border: none;
+  padding: 0.15rem 0;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.replay-chip:hover {
+  color: var(--ink-primary);
+  border-bottom-color: var(--rule-strong);
+}
+
+.slide-card h1,
+.slide-card h2 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.55rem, 2.15vw, 1.92rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.028em;
+  margin: 0 0 1rem 0;
+  color: var(--ink-primary);
+}
+
+/* Unboxed Architectural Pull-Quote */
+.slide-voice-quote {
+  margin: 0 0 1.25rem 0;
+  padding: 0.15rem 0 0.15rem 1rem;
+  background: transparent;
+  border-left: 2px solid var(--c-dio);
+  font-size: 0.94rem;
+  font-style: italic;
+  line-height: 1.54;
+  color: #D6E0EA;
+}
+
+.slide-lead {
+  margin: 0 0 1.25rem 0;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  max-width: 64ch;
+}
+
+/* Clean Editorial Rule-Separated Points (ZERO Nested Cards) */
+.slide-points {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule-subtle);
+}
+
+.point-row {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--rule-subtle);
+  background: transparent;
+}
+
+.point-row > strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+  margin-bottom: 0.28rem;
+}
+
+.point-row span {
+  display: block;
+  font-size: 0.86rem;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+  max-width: 64ch;
+}
+
+.point-row span strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.point-row code,
+.slide-lead code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 0.06em 0.3em;
+  border-radius: 2px;
+  background: rgba(148, 163, 184, 0.12);
+  color: #D9E5F0;
+}
+
+/* Tabular Protocol Field Header Strip (RFC-Style Grid, No Floating Boxes) */
+.slide-fields {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin-top: 1.2rem;
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.field-tag {
+  padding: 0.55rem 0.65rem;
+  border-right: 1px solid var(--rule-subtle);
+  text-align: left;
+}
+
+.field-tag:last-child {
+  border-right: none;
+}
+
+.field-tag small {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.18rem;
+}
+
+.field-tag b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+/* Tabular Timing / Hash / Quota Verification Strip (No Bubbly Pills) */
+.trickle-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.15rem;
+  padding: 0.62rem 0;
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.ts-step {
+  white-space: nowrap;
+  color: #5EEAD4;
+  font-weight: 500;
+}
+
+.ts-arrow {
+  white-space: nowrap;
+  color: var(--ink-muted);
+}
+
+.ts-reset {
+  white-space: nowrap;
+  margin-left: auto;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--rule-strong);
+  color: #F2B544;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Academic Resources Editorial Ledger (Full-Stage Final Slide — Zero Boxes)
+   ========================================================================== */
+.resources-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2.5rem;
+  row-gap: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.resource-card {
+  padding: 0.82rem 0;
+  border-bottom: 1px solid var(--rule-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.resource-card-wide {
+  grid-column: 1 / -1;
+}
+
+.rc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.rc-attack {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.rc-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.rc-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.rc-link-pill {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 500;
+  color: #67C5F5;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(103, 197, 245, 0.35);
+  padding-bottom: 1px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.rc-link-pill:hover {
+  color: #FFFFFF;
+  border-bottom-color: #FFFFFF;
+}
+
+.rc-cite {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: var(--ink-primary);
+}
+
+.rc-cite em {
+  color: var(--ink-secondary);
+  font-style: italic;
+}
+
+.rc-sub {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.44;
+  color: var(--ink-muted);
+}
+
+.rc-sub a {
+  color: #4FD1A5;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(79, 209, 165, 0.35);
+}
+
+.rc-sub a:hover {
+  color: #A7F3D0;
+  border-bottom-color: #A7F3D0;
+}
+
+/* ==========================================================================
+   Bottom Presenter Control Bar (Flush Full-Width Rail + Edge Progress Strip)
+   ========================================================================== */
+.presenter-dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--bottom-bar-h);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: var(--rail-bg);
+  border-top: 1px solid var(--rule-subtle);
+}
+
+/* Full-Bleed Segmented Step Progress Rail Riding the Top Edge */
+.timeline-strip {
+  order: -1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2px;
+  height: 3px;
+  width: 100%;
+  background: var(--rail-bg);
+}
+
+.tl-dot {
+  height: 3px;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  background: #1B2531;
+  cursor: pointer;
+  transition: background-color 0.2s ease, height 0.15s ease;
+}
+
+.tl-dot:hover {
+  background: #475A6E;
+}
+
+.tl-dot.done {
+  background: rgba(56, 189, 248, 0.42);
+}
+
+.tl-dot.active {
+  background: var(--ink-primary);
+}
+
+.dock-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0 1.5rem;
+  min-height: 0;
+}
+
+.dock-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 3px;
+  border: 1px solid var(--rule-subtle);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--rule-strong);
+  color: var(--ink-primary);
+}
+
+.icon-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.step-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  padding: 0 0.45rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dock-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 30px;
+  padding: 0 0.65rem;
+  margin-left: 0.25rem;
+  border-radius: 3px;
+  border: 1px solid var(--rule-subtle);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.dock-pill-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--rule-strong);
+  color: var(--ink-primary);
+}
+
+.dock-pill-btn.active-show {
+  border-color: var(--rule-strong);
+  background: var(--surface-active);
+  color: var(--ink-primary);
+}
+
+.dock-pill-btn kbd {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+}
+
+.dock-caption {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.35;
+  color: var(--ink-secondary);
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dock-caption strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.dock-caption code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: #67C5F5;
+}
+
+.dock-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* Primary Step Trigger (High-Contrast Solid Matte — Zero Gradient Slop) */
+.enter-trigger-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 34px;
+  padding: 0 0.9rem;
+  border-radius: 3px;
+  border: 1px solid #D9E2EC;
+  background: #EDF2F7;
+  color: #0B1117;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.enter-trigger-btn:hover {
+  background: #FFFFFF;
+}
+
+.enter-trigger-btn:active {
+  transform: translateY(1px);
+}
+
+.enter-trigger-btn kbd {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 500;
+  padding: 0.08rem 0.32rem;
+  border-radius: 2px;
+  background: rgba(11, 17, 23, 0.1);
+  color: #243447;
+}
+
+.enter-trigger-btn.secondary-mode {
+  background: transparent;
+  border-color: var(--rule-strong);
+  color: var(--ink-secondary);
+}
+
+.enter-trigger-btn.secondary-mode:hover {
+  background: var(--surface-hover);
+  color: var(--ink-primary);
+}
+
+/* Next-Deck / Go-to-Attacks Action (Solid Signal Crimson — Zero Neon Glow) */
+.go-attacks-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: 34px;
+  padding: 0 0.95rem;
+  border-radius: 3px;
+  border: 1px solid #E5485D;
+  background: #C93145;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.go-attacks-btn:hover {
+  background: #DC384E;
+}
+
+.go-attacks-btn:active {
+  transform: translateY(1px);
+}
+
+.go-attacks-btn kbd {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 500;
+  padding: 0.08rem 0.34rem;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.24);
+  color: #FFE4E8;
+}
+
+.atk-beacon {
+  display: none;
+}
+
+/* Focus-Visible Accessibility Floor */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--c-dio);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1080px) {
+  .top-bar {
+    padding: 0 1rem;
+    gap: 0.85rem;
+  }
+
+  .top-bar-brand .brand-tag {
+    display: none;
+  }
+
+  .dock-caption {
+    font-size: 0.77rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .signal-key {
+    display: none;
+  }
+
+  .slide-stage {
+    top: var(--top-bar-h);
+    left: 0;
+    right: 0;
+    bottom: auto;
+    height: 50vh;
+    width: 100%;
+    border-left: none;
+    border-bottom: 1px solid var(--rule-subtle);
+  }
+
+  .resources-grid {
+    grid-template-columns: 1fr;
+  }
+}

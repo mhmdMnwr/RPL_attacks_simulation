@@ -1,74 +1,20 @@
 /* ==========================================================================
-   attacks/07-summary.js
-   Finale Q&A Board (Step 08) & Academic Resources Slide (Step 09) on dao-attack.html
+   attacks/08-resources.js
+   Academic Resources & Scientific Literature Slide (Step 08 on dao-attack.html)
    ========================================================================== */
 window.RPLRegistry.register({
   steps: [
     {
       act: 2,
-      scenario: 1,
-      action: 'slide08_daoFinalSummary',
-      showKey: true,
-      caption: 'Attack 7 complete — click any tile below to demonstrate live, or press <strong>Enter</strong> for Academic Resources!',
-      nextLabel: 'Resources & Papers',
-      slide: {
-        pillClass: 'pill-info',
-        pillText: 'Attack 7 Q&A Board',
-        title: 'DAO Flooding (DAO Insider) Recap',
-        lead: 'Click any tile below to trigger its live 2.5D demonstration (press H anytime for full-screen 2.5D):',
-        summaryTiles: [
-          {
-            code: 'Healthy MOP=2',
-            color: '#38BDF8',
-            demo: 'dao01_healthyStoringBaseline',
-            desc: 'Relay B holds 3/32 downward routes; Open Valve command flows.'
-          },
-          {
-            code: 'DAO Insider Barrage',
-            color: '#FB7185',
-            demo: 'dao02_insiderDaoBarrage',
-            desc: 'Captured node M with valid keys spams upward fake DAO prefixes.'
-          },
-          {
-            code: 'SRAM Table Overload',
-            color: '#F43F5E',
-            demo: 'slide06_daoAttackImpact',
-            desc: 'SRAM hits 32/32 FULL, evicting Valve route & dropping commands.'
-          },
-          {
-            code: 'Fix: Per-Child Quota',
-            color: '#34D399',
-            demo: 'slide07_daoSolutionSlide',
-            desc: 'Caps ≤ 2 DAO entries per child, quarantines M & restores flow.'
-          },
-          {
-            code: 'Upward Energy Cascade',
-            color: '#F97316',
-            demo: 'slide05_daoAttackHow',
-            desc: 'Shows how upward DAO floods drain hop-1 relays near the Root.'
-          },
-          {
-            code: 'Restored Actuation',
-            color: '#22D3EE',
-            demo: 'dao04_daoDefense25D',
-            desc: 'Full-stage 2.5D recovery with active downward irrigation flow.'
-          }
-        ]
-      }
-    },
-
-    /* ================= STEP 09: SCIENTIFIC RESOURCES & REFERENCES ================= */
-    {
-      act: 2,
       wideSlide: true,
       scenario: 2,
-      action: 'slide09_academicResources',
+      action: 'slide08_academicResources',
       showKey: false,
       caption: 'Scientific References &amp; Literature covering all 7 RPL Security Attacks and Defenses (press <strong>H</strong> to view 2.5D stage).',
       nextLabel: 'Restart Deck',
       slide: {
         pillClass: 'pill-dao',
-        pillText: 'Bibliography · Research Papers & Defenses',
+        pillText: 'Research Bibliography',
         title: 'RPL Security Attacks — Academic Resources',
         resourcesList: [
           {
@@ -145,35 +91,7 @@ window.RPLRegistry.register({
   ],
 
   actions: {
-    slide08_daoFinalSummary(sim) {
-      sim.initTopology('attacks');
-      sim.showIrrigationPipe = true;
-      sim.waterActive = true;
-
-      for (const n of sim.nodes) {
-        if (n.id === 'M') {
-          n.quarantined = true;
-          n.prefParent = null;
-          n.customBadge = 'Quota Blocked ✗';
-        } else if (n.id === 'R2') {
-          n.ramLoad = 0.12;
-          n.customBadge = 'SRAM 3/32 ✓';
-        } else if (n.id === 'R1') {
-          n.ramLoad = 0.1;
-          n.customBadge = 'SRAM 2/32 ✓';
-        } else if (n.id === 'Root') {
-          n.ramLoad = 0.14;
-          n.customBadge = 'Protected ✓';
-        } else if (n.id === 'V1') {
-          n.customBadge = 'Irrigating ✓';
-        } else {
-          n.customBadge = 'Protected ✓';
-        }
-      }
-      sim.setCameraTargets({ centerRatio: 0.275, zoom: 0.72, panX: 16, panY: 4, yaw: 0.6, rank: 0 });
-    },
-
-    slide09_academicResources(sim) {
+    slide08_academicResources(sim) {
       sim.initTopology('attacks');
       sim.showIrrigationPipe = true;
       sim.waterActive = true;

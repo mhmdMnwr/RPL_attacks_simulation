@@ -89,7 +89,7 @@
         action: 'slide13_blackholeSolutionSlide',
         showKey: true,
         caption: 'Attack 2 Mitigation: <strong>Watchdog Monitoring, End-to-End ACKs &amp; Trust-Based Multi-Path Routing</strong>.',
-        nextLabel: 'Complete Attacks Recap',
+        nextLabel: 'Restart',
         slide: {
           pillClass: 'pill-dao',
           pillText: 'Attack 2 Solution · Forwarding Verification',

@@ -167,7 +167,7 @@
         action: 'slide13_disFloodSolution',
         showKey: true,
         caption: 'Attack 4 Mitigation: <strong>DIS Rate-Limiting, Adaptive Trickle Cooldown &amp; Authenticated DIS</strong>.',
-        nextLabel: 'Attacks 3 & 4 Summary',
+        nextLabel: 'Restart',
         slide: {
           pillClass: 'pill-dao',
           pillText: 'Attack 4 Solution · Flood Suppression',

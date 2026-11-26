@@ -6,7 +6,7 @@ An interactive, **`Enter`-driven 2.5D isometric web presentation** explaining **
 
 ## Live Simulation Screenshots
 
-### Part 1 — Normal RPL Protocol (`index.html`)
+### Part 1 — Normal RPL Protocol (`web_site_presentation/index.html`)
 
 **Pure 2.5D Smart Vineyard DODAG, New Node Discovery & Downward Actuation:**
 ![2.5D RPL DODAG Generation and Irrigation Actuation](screenshots/01-dodag-irrigation.png)
@@ -16,21 +16,21 @@ An interactive, **`Enter`-driven 2.5D isometric web presentation** explaining **
 
 ---
 
-### Part 2 — Attacks 1 & 2: Rank Manipulation, Sinkhole & Blackhole (`attacks.html`)
+### Part 2 — Attacks 1 & 2: Rank Manipulation, Sinkhole & Blackhole (`web_site_presentation/attacks.html`)
 
 **Decreased/Increased Rank Escalation into a 100% Packet-Drop Blackhole Singularity** *(Fix: Parent-Child Consistency Checks, Watchdog, End-to-End ACKs & Trust Multi-Path)*:
 ![RPL Rank and Blackhole Singularity Attack](screenshots/03-rank-blackhole-attacks.png)
 
 ---
 
-### Part 3 — Attacks 3 & 4: DODAG Version Number & DIS Flooding (`version-attack.html`)
+### Part 3 — Attacks 3 & 4: DODAG Version Number & DIS Flooding (`web_site_presentation/version-attack.html`)
 
 **DODAG Version Spoofing Mitigated via One-Way Hash Chains (`VeRA`) + DIS Flooding Cooldown:**
 ![DODAG Version Number Attack and VeRA One-Way Hash Chain Verification](screenshots/04-version-vera-dis-flood.png)
 
 ---
 
-### Part 4 — Attacks 5 & 6: Wormhole & Sybil Attacks (`wormhole-sybil.html`)
+### Part 4 — Attacks 5 & 6: Wormhole & Sybil Attacks (`web_site_presentation/wormhole-sybil.html`)
 
 **Wormhole Out-of-Band Portal Tunnel (`W2 ⇄ W1`) Bypassing Multi-Hop Relays** *(Fix: Temporal RTT & Geographical Packet Leashes)*:
 ![Wormhole Out-of-Band Tunnel Attack in 2.5D](screenshots/05-wormhole-tunnel.png)
@@ -40,7 +40,7 @@ An interactive, **`Enter`-driven 2.5D isometric web presentation** explaining **
 
 ---
 
-### Part 5 — Attack 7: DAO Flooding (`DAO Insider`) & Academic Bibliography (`dao-attack.html`)
+### Part 5 — Attack 7: DAO Flooding (`DAO Insider`) & Academic Bibliography (`web_site_presentation/dao-attack.html`)
 
 **Storing-Mode (`MOP = 2`) SRAM Routing Table Overload (`32/32 FULL!`) & Route Eviction** *(Fix: Per-Child DAO Quotas, `SEC-DAO` Rate-Limiting & Non-Storing `MOP = 1`)*:
 ![DAO Flooding Routing Table Overload and SRAM Meter](screenshots/07-dao-flooding-overload.png)
@@ -56,36 +56,37 @@ Every protocol section and attack scenario is isolated in its own modular file o
 
 ```text
 project/
-├── index.html                           # Part 1: Normal RPL Protocol (18 steps)
-├── attacks.html                         # Part 2: Attacks 1 & 2 — Rank, Sinkhole & Blackhole (14 steps)
-├── version-attack.html                  # Part 3: Attacks 3 & 4 — Version Number & DIS Flooding (14 steps)
-├── wormhole-sybil.html                  # Part 4: Attacks 5 & 6 — Wormhole & Sybil Attacks (13 steps)
-├── dao-attack.html                      # Part 5: Attack 7 — DAO Flooding / Insider + Resources (9 steps)
-├── css/
-│   └── styles.css                       # Full-viewport dark studio stage, glass HUD & slide transitions
-├── js/
-│   └── core/
-│       ├── engine25d.js                 # Shared 2.5D isometric vineyard renderer & choreography engine
-│       └── deck-controller.js           # Shared keyboard (Enter / Space / Arrows / R / H) controller
-├── presentation/
-│   ├── 01-dodag-creation.js             # Node placement + DIO/DAO DODAG construction
-│   ├── 02-new-node-join.js              # New sensor discovery (DIS -> DIO -> DAO) & valve irrigation
-│   ├── 03-control-messages.js           # RPL overview + DIS, DIO, DAO & DAO-ACK slides
-│   ├── 04-rank-and-trickle.js           # 2.5D Rank Elevation Pillars, OF0/MRHOF & Trickle Timer
-│   └── 05-repairs-and-summary.js        # Local Repair, Global Repair & interactive Protocol Q&A board
-├── attacks/
-│   ├── 01-rank-attacks.js               # Decreased & Increased Rank + Parent-Child Consistency Checks
-│   ├── 02-sinkhole-blackhole.js         # Sinkhole & Blackhole + Watchdog / E2E ACK / Multi-Path Trust
-│   ├── 02-summary.js                    # Interactive Q&A Recap Board for Attacks 1 & 2
-│   ├── 03-version-number-attack.js      # DODAG Version Number Attack + One-Way Hash Chains (VeRA)
-│   ├── 04-dis-flooding-attack.js        # DIS Flooding Attack + DIS Rate-Limiting & Trickle Cooldown
-│   ├── 04-summary.js                    # Interactive Q&A Recap Board for Attacks 3 & 4
-│   ├── 05-wormhole-attack.js            # Wormhole Attack + Temporal/Geographical Packet Leashes & RTT
-│   ├── 06-sybil-attack.js               # Sybil Attack + Hardware Crypto IDs & RSSI Fingerprinting
-│   ├── 06-summary.js                    # Interactive Q&A Recap Board for Attacks 5 & 6
-│   ├── 07-dao-flooding-attack.js        # DAO Flooding (DAO Insider) + Per-Child Quotas & MOP=1
-│   └── 07-summary.js                    # Attack 7 Q&A Board + Academic Resources Showcase
-└── screenshots/                         # Real high-DPI captures from the live 2.5D simulation
+├── README.md
+├── RPL Protocol Study Summary.pdf
+├── The 7 Critical RPL Security Attacks.pdf
+├── screenshots/                             # Real high-DPI captures from the live 2.5D simulation
+└── web_site_presentation/
+    ├── index.html                           # Part 1: Normal RPL Protocol (17 steps)
+    ├── attacks.html                         # Part 2: Attacks 1 & 2 — Rank, Sinkhole & Blackhole (13 steps)
+    ├── version-attack.html                  # Part 3: Attacks 3 & 4 — Version Number & DIS Flooding (13 steps)
+    ├── wormhole-sybil.html                  # Part 4: Attacks 5 & 6 — Wormhole & Sybil Attacks (12 steps)
+    ├── dao-attack.html                      # Part 5: Attack 7 — DAO Flooding / Insider + Resources (8 steps)
+    ├── css/
+    │   └── styles.css                       # Full-viewport dark studio stage, glass HUD & slide transitions
+    ├── js/
+    │   └── core/
+    │       ├── engine25d.js                 # Shared 2.5D isometric vineyard renderer & choreography engine
+    │       └── deck-controller.js           # Shared keyboard (Enter / Space / Arrows / R / H) controller
+    ├── presentation/
+    │   ├── 01-dodag-creation.js             # Node placement + DIO/DAO DODAG construction
+    │   ├── 02-new-node-join.js              # New sensor discovery (DIS -> DIO -> DAO) & valve irrigation
+    │   ├── 03-control-messages.js           # RPL overview + DIS, DIO, DAO & DAO-ACK slides
+    │   ├── 04-rank-and-trickle.js           # 2.5D Rank Elevation Pillars, OF0/MRHOF & Trickle Timer
+    │   └── 05-repairs.js                    # Local Repair & Global Repair
+    └── attacks/
+        ├── 01-rank-attacks.js               # Decreased & Increased Rank + Parent-Child Consistency Checks
+        ├── 02-sinkhole-blackhole.js         # Sinkhole & Blackhole + Watchdog / E2E ACK / Multi-Path Trust
+        ├── 03-version-number-attack.js      # DODAG Version Number Attack + One-Way Hash Chains (VeRA)
+        ├── 04-dis-flooding-attack.js        # DIS Flooding Attack + DIS Rate-Limiting & Trickle Cooldown
+        ├── 05-wormhole-attack.js            # Wormhole Attack + Temporal/Geographical Packet Leashes & RTT
+        ├── 06-sybil-attack.js               # Sybil Attack + Hardware Crypto IDs & RSSI Fingerprinting
+        ├── 07-dao-flooding-attack.js        # DAO Flooding (DAO Insider) + Per-Child Quotas & MOP=1
+        └── 08-resources.js                  # Academic Resources & Literature Showcase
 ```
 
 ---
@@ -131,10 +132,10 @@ project/
 
 ## Running Locally
 
-Open `index.html` directly in any modern browser, or serve the folder over HTTP:
+Open `web_site_presentation/index.html` directly in any modern browser, or serve the folder over HTTP:
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 --directory web_site_presentation
 ```
 
 Then open `http://localhost:8000` and press **`Enter`** to step through the presentation.

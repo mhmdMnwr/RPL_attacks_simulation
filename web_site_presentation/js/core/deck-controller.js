@@ -80,10 +80,10 @@
             <span class="slide-pill ${slide.pillClass}">${slide.pillText}</span>
             <div class="slide-kicker-actions">
               <button type="button" class="replay-chip" data-replay-action="${actionName}">
-                Replay 2.5D &#8635;
+                Replay
               </button>
-              <button type="button" class="replay-chip" data-hide-slide="true" title="Hide slide text and center 2.5D view (H)">
-                Hide Text (H)
+              <button type="button" class="replay-chip" data-hide-slide="true" title="Hide slide panel and center 2.5D view (H)">
+                Hide (H)
               </button>
             </div>
           </div>
@@ -203,7 +203,7 @@
           let linksHtml = '';
           if (item.links && item.links.length) {
             linksHtml = `<div class="rc-links">` + item.links.map(
-              (lk) => `<a href="${lk.url}" target="_blank" rel="noopener noreferrer" class="rc-link-pill">${lk.label} &#8599;</a>`
+              (lk) => `<a href="${lk.url}" target="_blank" rel="noopener noreferrer" class="rc-link-pill">${lk.label}</a>`
             ).join('') + `</div>`;
           }
           html += `

@@ -231,7 +231,7 @@
         action: 'slide12_sybilSolution',
         showKey: true,
         caption: 'Attack 6 Mitigation: <strong>Cryptographic Hardware Identity Binding &amp; Physical RSSI Spatial Fingerprinting</strong>.',
-        nextLabel: 'Attacks 5 & 6 Summary',
+        nextLabel: 'Restart',
         slide: {
           pillClass: 'pill-dao',
           pillText: 'Attack 6 Fix · Identity & Spatial Proof',

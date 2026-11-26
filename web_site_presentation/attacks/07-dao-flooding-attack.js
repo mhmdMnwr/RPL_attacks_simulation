@@ -259,7 +259,7 @@
         action: 'slide07_daoSolutionSlide',
         showKey: true,
         caption: 'Attack 7 Mitigation: <strong>Per-Child DAO Quotas, DAO Rate-Limiting (SEC-DAO) &amp; Non-Storing Mode</strong>.',
-        nextLabel: 'Final Security Recap',
+        nextLabel: 'Academic Resources',
         slide: {
           pillClass: 'pill-dao',
           pillText: 'Attack 7 Fix · Memory & Rate Isolation',

@@ -634,7 +634,7 @@
         ctx.setLineDash([]);
 
         ctx.fillStyle = `rgba(125, 211, 252, ${0.86 * this.rankBlend})`;
-        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.font = '500 10px "IBM Plex Mono", monospace';
         ctx.textAlign = 'left';
         ctx.fillText(lv.lbl, c[0].x + 8, c[0].y + 13);
       }
@@ -1068,15 +1068,15 @@
         ? 'New Node'
         : 'Unjoined';
 
-      ctx.font = '600 11.5px "Space Grotesk", sans-serif';
+      ctx.font = '600 11px "IBM Plex Sans", sans-serif';
       const nameW = ctx.measureText(node.name).width;
-      ctx.font = '600 9.5px "JetBrains Mono", monospace';
+      ctx.font = '500 9.5px "IBM Plex Mono", monospace';
       const subW = ctx.measureText(subText).width;
 
-      const padX = 9;
+      const padX = 8;
       const gap = 7;
       const boxW = padX * 2 + nameW + gap + subW + 8;
-      const boxH = 24;
+      const boxH = 23;
       const rawBoxX = dir > 0 ? lineEnd + 3 : lineEnd - 3 - boxW;
       const boxX = Math.max(12, rawBoxX);
       const boxY = anchorY - boxH * 0.5;
@@ -1084,30 +1084,30 @@
       const isGhostActive = node.isSybilGhost && !node.quarantined;
       const isMalActive = node.malicious && !node.quarantined;
       ctx.fillStyle = isGhostActive
-        ? 'rgba(34, 14, 52, 0.92)'
+        ? 'rgba(24, 13, 36, 0.94)'
         : isMalActive
-        ? 'rgba(38, 12, 22, 0.92)'
+        ? 'rgba(28, 12, 18, 0.94)'
         : node.isNewHighlight && !node.joined
-        ? 'rgba(30, 24, 12, 0.92)'
-        : 'rgba(13, 22, 36, 0.88)';
+        ? 'rgba(26, 20, 11, 0.94)'
+        : 'rgba(13, 19, 26, 0.93)';
 
       ctx.strokeStyle = isGhostActive
         ? '#C084FC'
         : isMalActive
-        ? '#F43F5E'
+        ? '#E5485D'
         : node.quarantined
         ? '#34D399'
         : node.isNewHighlight && !node.joined
         ? '#FBBF24'
         : node.joined
-        ? 'rgba(56, 189, 248, 0.42)'
-        : 'rgba(148, 163, 184, 0.28)';
-      ctx.lineWidth = 1.2;
+        ? 'rgba(56, 189, 248, 0.36)'
+        : 'rgba(148, 163, 184, 0.24)';
+      ctx.lineWidth = 1;
 
-      ctx.beginPath(); ctx.roundRect(boxX, boxY, boxW, boxH, 6); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(boxX, boxY, boxW, boxH, 3); ctx.fill(); ctx.stroke();
 
-      ctx.font = '600 11.5px "Space Grotesk", sans-serif';
-      ctx.fillStyle = '#F8FAFC';
+      ctx.font = '600 11px "IBM Plex Sans", sans-serif';
+      ctx.fillStyle = '#EDF2F7';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
       ctx.fillText(node.name, boxX + padX, anchorY + 0.5);
@@ -1119,19 +1119,19 @@
       const isAtk = node.badgeState === 'attack' && !node.quarantined;
 
       ctx.fillStyle = node.quarantined
-        ? 'rgba(52, 211, 153, 0.2)'
+        ? 'rgba(52, 211, 153, 0.16)'
         : isAtk
-        ? 'rgba(244, 63, 94, 0.24)'
+        ? 'rgba(229, 72, 93, 0.2)'
         : isWarn
-        ? 'rgba(245, 158, 11, 0.22)'
+        ? 'rgba(245, 158, 11, 0.18)'
         : node.joined
-        ? 'rgba(56, 189, 248, 0.18)'
+        ? 'rgba(56, 189, 248, 0.14)'
         : node.isNewHighlight
-        ? 'rgba(251, 191, 36, 0.22)'
-        : 'rgba(148, 163, 184, 0.16)';
-      ctx.beginPath(); ctx.roundRect(pillX, anchorY - pillH * 0.5, pillW, pillH, 4); ctx.fill();
+        ? 'rgba(251, 191, 36, 0.18)'
+        : 'rgba(148, 163, 184, 0.14)';
+      ctx.beginPath(); ctx.roundRect(pillX, anchorY - pillH * 0.5, pillW, pillH, 2); ctx.fill();
 
-      ctx.font = '600 9.5px "JetBrains Mono", monospace';
+      ctx.font = '500 9.5px "IBM Plex Mono", monospace';
       ctx.fillStyle = node.quarantined
         ? '#6EE7B7'
         : isAtk
@@ -1205,12 +1205,12 @@
         ctx.fillStyle = pal.core; ctx.fill();
         ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.6; ctx.stroke();
 
-        ctx.font = '700 10px "JetBrains Mono", monospace';
+        ctx.font = '600 10px "IBM Plex Mono", monospace';
         const tw = ctx.measureText(p.label).width + 12;
         ctx.fillStyle = pal.pill;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
         ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.roundRect(pt.x - tw * 0.5, pt.y - 25, tw, 16, 4); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(pt.x - tw * 0.5, pt.y - 25, tw, 16, 2); ctx.fill(); ctx.stroke();
 
         ctx.fillStyle = '#FFFFFF';
         ctx.textAlign = 'center';
